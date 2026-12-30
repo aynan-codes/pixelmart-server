@@ -25,7 +25,15 @@ import notificationRoutes from "./modules/notifications/notification.route";
 const app: Application = express();
 
 // Middlewares
-app.use(cors({ origin: env.CLIENT_URL, credentials: true }));
+app.use(
+  cors({
+    origin: [
+      "http://localhost:3000",
+      "https://pixelmart-by-aynan.netlify.app",
+    ],
+    credentials: true,
+  })
+);
 
 // Stripe Webhook (must be before express.json)
 app.post(
